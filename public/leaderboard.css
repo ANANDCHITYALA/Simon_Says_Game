@@ -1,19 +1,19 @@
-/* RESET */
+/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* VARIABLES */
+/* ================= VARIABLES ================= */
 :root {
     --glass-bg: rgba(255, 255, 255, 0.15);
     --text-light: #fff;
 }
 
-/* BODY */
+/* ================= BODY ================= */
 body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -21,12 +21,14 @@ body {
     font-family: 'Poppins', sans-serif;
 
     background: linear-gradient(135deg, #819ff9, #63aac0);
+
+    padding: 20px; /* 🔥 prevents overflow on small screens */
 }
 
-/* CARD */
+/* ================= CARD ================= */
 .leaderboard-card {
-    width: 350px;
-    padding: 25px;
+    width: min(90vw, 380px);  /* 🔥 responsive width */
+    padding: clamp(20px, 5vw, 30px);
 
     background: var(--glass-bg);
     backdrop-filter: blur(10px);
@@ -37,20 +39,22 @@ body {
     text-align: center;
 }
 
-/* TITLE */
+/* ================= TITLE ================= */
 .leaderboard-card h2 {
     margin-bottom: 20px;
     color: var(--text-light);
+
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
 }
 
-/* LIST */
+/* ================= LIST ================= */
 .leaderboard-card ol {
     list-style: none;
 }
 
-/* ITEM */
+/* ================= ITEM ================= */
 .leaderboard-card li {
-    padding: 10px;
+    padding: clamp(8px, 2vw, 12px);
     margin: 8px 0;
 
     border-radius: 10px;
@@ -60,14 +64,19 @@ body {
     display: flex;
     justify-content: space-between;
 
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+
     transition: 0.3s;
 }
 
-.leaderboard-card li:hover {
-    transform: scale(1.03);
+/* Hover only on desktop */
+@media (hover: hover) {
+    .leaderboard-card li:hover {
+        transform: scale(1.03);
+    }
 }
 
-/* TOP 3 */
+/* ================= TOP 3 ================= */
 .leaderboard-card li:nth-child(1) {
     background: gold;
     color: black;
@@ -84,12 +93,12 @@ body {
     color: black;
 }
 
-/* CURRENT USER */
+/* ================= CURRENT USER ================= */
 .current-user {
     border: 2px solid #ffd700;
 }
 
-/* ACTION LINKS */
+/* ================= ACTION LINKS ================= */
 .actions {
     margin-top: 20px;
 }
@@ -101,16 +110,14 @@ body {
     color: white;
     font-weight: bold;
 
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+
     transition: 0.3s;
 }
 
-.actions a:hover {
-    color: #ffd700;
-}
-
-/* MOBILE */
-@media (max-width: 400px) {
-    .leaderboard-card {
-        width: 90%;
+/* Hover only desktop */
+@media (hover: hover) {
+    .actions a:hover {
+        color: #ffd700;
     }
 }

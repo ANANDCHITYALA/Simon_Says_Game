@@ -1,20 +1,20 @@
-/* RESET */
+/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* VARIABLES */
+/* ================= VARIABLES ================= */
 :root {
     --glass-bg: rgba(255, 255, 255, 0.1);
     --text-light: #ffffff;
     --accent: #ffcc00;
 }
 
-/* BODY */
+/* ================= BODY ================= */
 body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,6 +24,8 @@ body {
     background: linear-gradient(135deg, #f99b45, #d95980, #819ff9, #63aac0);
     background-size: 300% 300%;
     animation: gradientMove 8s ease infinite;
+
+    padding: 20px; /* ✅ prevents overflow on small screens */
 }
 
 @keyframes gradientMove {
@@ -32,10 +34,10 @@ body {
     100% { background-position: 0% 50%; }
 }
 
-/* CARD */
+/* ================= CARD ================= */
 .login-card {
-    width: 320px;
-    padding: 35px;
+    width: min(90vw, 340px);   /* 🔥 responsive width */
+    padding: clamp(25px, 5vw, 35px);
 
     background: var(--glass-bg);
     backdrop-filter: blur(15px);
@@ -49,38 +51,43 @@ body {
     transition: 0.3s;
 }
 
-.login-card:hover {
-    transform: translateY(-5px) scale(1.02);
+/* Hover only on desktop */
+@media (hover: hover) {
+    .login-card:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
 }
 
-/* TITLE */
+/* ================= TITLE ================= */
 .login-card h2 {
     color: var(--text-light);
     margin-bottom: 20px;
+
+    font-size: clamp(1.3rem, 4vw, 1.8rem); /* 🔥 responsive text */
 }
 
-/* INPUT */
+/* ================= INPUT ================= */
 .login-card input {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     margin-bottom: 15px;
 
     border-radius: 8px;
     border: none;
     outline: none;
 
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
 }
 
-/* INPUT FOCUS */
+/* Focus */
 .login-card input:focus {
     box-shadow: 0 0 8px var(--accent);
 }
 
-/* BUTTON */
+/* ================= BUTTON ================= */
 .login-card button {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
 
     border-radius: 8px;
     border: none;
@@ -88,28 +95,27 @@ body {
     background: linear-gradient(45deg, #ffcc00, #ff6600);
     font-weight: bold;
 
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+
     cursor: pointer;
     transition: 0.3s;
 }
 
-.login-card button:hover {
-    transform: scale(1.05);
+/* Hover only for desktop */
+@media (hover: hover) {
+    .login-card button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px #ffcc00;
+    }
 }
 
 .login-card button:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
 }
 
-/* ERROR */
+/* ================= ERROR ================= */
 .error {
     margin-top: 10px;
     color: #ff4d4d;
     font-size: 0.9rem;
-}
-
-/* MOBILE */
-@media (max-width: 500px) {
-    .login-card {
-        width: 90%;
-    }
 }

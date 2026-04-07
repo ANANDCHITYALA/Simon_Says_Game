@@ -19,6 +19,8 @@
 body {
     text-align: center;
     font-family: 'Poppins', sans-serif;
+
+    padding: 10px;
 }
 
 /* ================= NAVBAR ================= */
@@ -30,7 +32,7 @@ body {
     height: 8vh;
     min-height: 50px;
 
-    padding: 0 20px;
+    padding: 0 clamp(10px, 4vw, 20px);
 
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
@@ -39,41 +41,44 @@ body {
 }
 
 .logo {
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 3vw, 1.3rem);
 }
 
 .nav-right {
     display: flex;
-    gap: 18px;
+    gap: clamp(10px, 3vw, 18px);
 }
 
 .nav a {
     text-decoration: none;
     color: var(--text-dark);
     font-weight: 500;
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
 }
 
 /* ================= GAME ================= */
 
 .game-container {
-    margin-top: 40px;
+    margin-top: clamp(20px, 5vw, 40px);
 }
 
-/* GRID instead of flex */
+/* 🔥 RESPONSIVE GRID */
 .outerContainer {
     display: grid;
-    grid-template-columns: repeat(2, 120px);
-    gap: 20px;
+    grid-template-columns: repeat(2, min(25vw, 140px));
+    gap: min(5vw, 25px);
     justify-content: center;
-    margin-top: 30px;
+    margin-top: clamp(20px, 5vw, 30px);
 }
 
-/* BUTTON */
+/* ================= BUTTON ================= */
 .btn {
+    width: min(25vw, 140px);
     aspect-ratio: 1 / 1;
+
     border: 5px solid black;
     border-radius: 20%;
-    
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -88,9 +93,11 @@ body {
 .blue   { background-color: var(--blue); }
 .sky    { background-color: var(--sky); }
 
-/* INTERACTIONS */
-.btn:hover {
-    opacity: 0.85;
+/* INTERACTIONS (desktop only hover) */
+@media (hover: hover) {
+    .btn:hover {
+        opacity: 0.85;
+    }
 }
 
 .btn:active {
@@ -105,20 +112,5 @@ body {
 /* ================= HEADING ================= */
 #heading {
     margin-top: 20px;
-    font-size: 1.5rem;
-}
-
-/* ================= MOBILE ================= */
-@media (max-width: 600px) {
-    .outerContainer {
-        grid-template-columns: repeat(2, 80px);
-        gap: 15px;
-    }
-
-    .nav {
-        flex-direction: column;
-        height: auto;
-        gap: 5px;
-        padding: 10px;
-    }
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
 }
