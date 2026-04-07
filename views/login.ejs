@@ -1,0 +1,172 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simon Game Login</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* 🎮 Simon Game Background */
+            background: linear-gradient(135deg, #f99b45, #d95980, #819ff9, #63aac0);
+            background-size: 300% 300%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🔲 Glass 3D Card */
+        .main_div {
+            padding: 40px;
+            width: 320px;
+
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+
+            transform-style: preserve-3d;
+            transition: 0.4s;
+        }
+
+        /* 3D hover tilt */
+        .main_div:hover {
+            transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        /* INPUT */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+
+            border-radius: 10px;
+            border: none;
+            outline: none;
+
+            font-size: 1rem;
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            padding: 10px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-size: 1rem;
+            font-weight: bold;
+
+            background: linear-gradient(45deg, #ffcc00, #ff6600);
+            color: black;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ffcc00;
+        }
+
+        /* ERROR */
+        p {
+            margin-top: 10px;
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        /* 📱 MOBILE */
+        @media (max-width: 500px) {
+            .main_div {
+                width: 90%;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main_div">
+        <h2>🎮 Enter Nickname</h2>
+
+        <form action="/login" method="POST">
+            <input type="text" name="nickname" placeholder="Enter your name..." required />
+            <button type="submit">Start Game 🚀</button>
+        </form>
+
+        deleted 11
+    </div>
+
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simon Game Login</title>
+
+    <link rel="stylesheet" href="/login.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h2>🎮 Enter Nickname</h2>
+
+        <form action="/login" method="POST">
+            <input 
+                type="text" 
+                name="nickname" 
+                placeholder="Enter your name..." 
+                required 
+            />
+
+            <button type="submit">Start Game 🚀</button>
+        </form>
+
+        <% if (typeof error !== "undefined" && error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+    </div>
+
+</body>
+</html>

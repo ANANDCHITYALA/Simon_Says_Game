@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simon Says Game</title>
+    <link rel="stylesheet" href="/simon.css">
+</head>
+
+<body>
+
+    <!-- 🔷 NAVBAR -->
+    <nav class="nav">
+
+        <div class="nav-left">
+            <h1 class="logo">🎮 Simon Says</h1>
+        </div>
+
+        <div class="nav-right">
+            <a href="/leaderboard?nickname=<%= nickname %>">Leaderboard</a>
+            <a href="/">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- 🔷 MAIN GAME -->
+    <main class="game-container">
+
+        <h2 id="heading">Press any key to start</h2>
+
+        <div class="outerContainer">
+            <button class="btn yellow" id="yellow"></button>
+            <button class="btn pink" id="pink"></button>
+            <button class="btn blue" id="blue"></button>
+            <button class="btn sky" id="sky"></button>
+        </div>
+
+    </main>
+
+    <!-- 🔷 SCORE FORM -->
+    <form id="scoreForm" method="POST" action="/score">
+        <input type="hidden" name="nickname" value="<%= nickname %>">
+        <input type="hidden" name="score" id="finalScore">
+    </form>
+
+    <script src="/simon.js"></script>
+
+</body>
+</html>

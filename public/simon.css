@@ -1,0 +1,124 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= VARIABLES ================= */
+:root {
+    --yellow: #f99b45;
+    --pink: #d95980;
+    --blue: #819ff9;
+    --sky: #63aac0;
+
+    --text-dark: #333;
+}
+
+/* ================= BODY ================= */
+body {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 8vh;
+    min-height: 50px;
+
+    padding: 0 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+
+    border-radius: 10px;
+}
+
+.logo {
+    font-size: 1.2rem;
+}
+
+.nav-right {
+    display: flex;
+    gap: 18px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* ================= GAME ================= */
+
+.game-container {
+    margin-top: 40px;
+}
+
+/* GRID instead of flex */
+.outerContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* BUTTON */
+.btn {
+    aspect-ratio: 1 / 1;
+    border: 5px solid black;
+    border-radius: 20%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+/* COLORS */
+.yellow { background-color: var(--yellow); }
+.pink   { background-color: var(--pink); }
+.blue   { background-color: var(--blue); }
+.sky    { background-color: var(--sky); }
+
+/* INTERACTIONS */
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* FLASH EFFECT */
+.flash {
+    background-color: white !important;
+}
+
+/* ================= HEADING ================= */
+#heading {
+    margin-top: 20px;
+    font-size: 1.5rem;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+    .outerContainer {
+        grid-template-columns: repeat(2, 80px);
+        gap: 15px;
+    }
+
+    .nav {
+        flex-direction: column;
+        height: auto;
+        gap: 5px;
+        padding: 10px;
+    }
+}

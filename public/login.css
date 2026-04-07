@@ -1,0 +1,115 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --text-light: #ffffff;
+    --accent: #ffcc00;
+}
+
+/* BODY */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(135deg, #f99b45, #d95980, #819ff9, #63aac0);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CARD */
+.login-card {
+    width: 320px;
+    padding: 35px;
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    text-align: center;
+    transition: 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* TITLE */
+.login-card h2 {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+.login-card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+
+    border-radius: 8px;
+    border: none;
+    outline: none;
+
+    font-size: 1rem;
+}
+
+/* INPUT FOCUS */
+.login-card input:focus {
+    box-shadow: 0 0 8px var(--accent);
+}
+
+/* BUTTON */
+.login-card button {
+    width: 100%;
+    padding: 10px;
+
+    border-radius: 8px;
+    border: none;
+
+    background: linear-gradient(45deg, #ffcc00, #ff6600);
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-card button:hover {
+    transform: scale(1.05);
+}
+
+.login-card button:active {
+    transform: scale(0.97);
+}
+
+/* ERROR */
+.error {
+    margin-top: 10px;
+    color: #ff4d4d;
+    font-size: 0.9rem;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .login-card {
+        width: 90%;
+    }
+}

@@ -1,0 +1,116 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --text-light: #fff;
+}
+
+/* BODY */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(135deg, #819ff9, #63aac0);
+}
+
+/* CARD */
+.leaderboard-card {
+    width: 350px;
+    padding: 25px;
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    text-align: center;
+}
+
+/* TITLE */
+.leaderboard-card h2 {
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+/* LIST */
+.leaderboard-card ol {
+    list-style: none;
+}
+
+/* ITEM */
+.leaderboard-card li {
+    padding: 10px;
+    margin: 8px 0;
+
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+
+    transition: 0.3s;
+}
+
+.leaderboard-card li:hover {
+    transform: scale(1.03);
+}
+
+/* TOP 3 */
+.leaderboard-card li:nth-child(1) {
+    background: gold;
+    color: black;
+    font-weight: bold;
+}
+
+.leaderboard-card li:nth-child(2) {
+    background: silver;
+    color: black;
+}
+
+.leaderboard-card li:nth-child(3) {
+    background: #cd7f32;
+    color: black;
+}
+
+/* CURRENT USER */
+.current-user {
+    border: 2px solid #ffd700;
+}
+
+/* ACTION LINKS */
+.actions {
+    margin-top: 20px;
+}
+
+.actions a {
+    text-decoration: none;
+    margin: 0 10px;
+
+    color: white;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.actions a:hover {
+    color: #ffd700;
+}
+
+/* MOBILE */
+@media (max-width: 400px) {
+    .leaderboard-card {
+        width: 90%;
+    }
+}
