@@ -44,12 +44,22 @@ body {
     margin-bottom: 20px;
     color: var(--text-light);
 
-    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-size: 1.6rem;
+}
+
+.leaderboard-card h3 {
+    margin: 20px 0 10px;
+    color: var(--text-light);
+    font-size: 1rem;
 }
 
 /* ================= LIST ================= */
 .leaderboard-card ol {
     list-style: none;
+}
+
+.history-list li {
+    background: rgba(255,255,255,0.16);
 }
 
 /* ================= ITEM ================= */
@@ -64,7 +74,7 @@ body {
     display: flex;
     justify-content: space-between;
 
-    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    font-size: 0.95rem;
 
     transition: 0.3s;
 }
@@ -110,7 +120,7 @@ body {
     color: white;
     font-weight: bold;
 
-    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    font-size: 0.95rem;
 
     transition: 0.3s;
 }
@@ -119,5 +129,178 @@ body {
 @media (hover: hover) {
     .actions a:hover {
         color: #ffd700;
+    }
+}
+
+/* ================= ELEGANT LEADERBOARD ================= */
+body {
+    background:
+        radial-gradient(circle at 10% 20%, rgba(242,183,5,0.24), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(42,157,143,0.24), transparent 32%),
+        linear-gradient(145deg, #f8fafc, #eef2f7 48%, #fff7ed);
+    padding: clamp(16px, 4vw, 40px);
+}
+
+.leaderboard-shell {
+    width: min(94vw, 760px);
+    padding: clamp(20px, 5vw, 36px);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(31, 41, 55, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 28px 80px rgba(31, 41, 55, 0.18);
+    text-align: center;
+    animation: boardIn 0.35s ease both;
+}
+
+.leaderboard-header {
+    margin-bottom: 22px;
+}
+
+.leaderboard-header p {
+    color: #2a9d8f;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+.leaderboard-header h2 {
+    color: #1f2937;
+    font-size: 2.4rem;
+}
+
+.leaderboard-list,
+.history-list {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+}
+
+.leaderboard-shell li {
+    padding: clamp(12px, 2vw, 16px);
+    border: 1px solid rgba(31, 41, 55, 0.08);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.7);
+    color: #1f2937;
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: rowIn 0.35s ease both;
+}
+
+.leaderboard-list li:nth-child(1) {
+    background: linear-gradient(90deg, rgba(242,183,5,0.32), rgba(255,255,255,0.86));
+    font-weight: bold;
+}
+
+.leaderboard-list li:nth-child(2) {
+    background: linear-gradient(90deg, rgba(148,163,184,0.28), rgba(255,255,255,0.86));
+}
+
+.leaderboard-list li:nth-child(3) {
+    background: linear-gradient(90deg, rgba(239,111,108,0.22), rgba(255,255,255,0.86));
+}
+
+.rank {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.player-name {
+    text-align: left;
+    font-weight: 800;
+}
+
+.player-meta {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+}
+
+.player-meta strong {
+    font-size: 1.3rem;
+}
+
+.player-meta small {
+    color: #64748b;
+}
+
+.history-card {
+    margin-top: 22px;
+    padding: 16px;
+    background: rgba(255,255,255,0.54);
+    border: 1px solid rgba(31, 41, 55, 0.08);
+    border-radius: 8px;
+}
+
+.leaderboard-shell h3 {
+    margin: 0 0 12px;
+    color: #1f2937;
+}
+
+.history-list li {
+    grid-template-columns: 1fr auto;
+    background: rgba(248,250,252,0.78);
+}
+
+.leaderboard-shell .current-user {
+    border: 2px solid #2a9d8f;
+}
+
+.leaderboard-shell .actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.leaderboard-shell .actions a {
+    min-width: 130px;
+    padding: 12px 16px;
+    margin: 0;
+    color: white;
+    background: #1f2937;
+    border-radius: 8px;
+}
+
+@media (hover: hover) {
+    .leaderboard-shell li:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px rgba(31, 41, 55, 0.12);
+    }
+
+    .leaderboard-shell .actions a:hover {
+        color: white;
+        background: #2a9d8f;
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes boardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+    .leaderboard-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .leaderboard-shell li {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .player-meta {
+        grid-column: 2;
+        justify-items: start;
     }
 }

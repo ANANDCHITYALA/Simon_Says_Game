@@ -16,8 +16,8 @@
         </div>
 
         <div class="nav-right">
-            <a href="/leaderboard?nickname=<%= nickname %>">Leaderboard</a>
-            <a href="/">Logout</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/logout">Logout</a>
         </div>
 
     </nav>
@@ -36,11 +36,16 @@
 
     </main>
 
-    <!-- 🔷 SCORE FORM -->
-    <form id="scoreForm" method="POST" action="/score">
-        <input type="hidden" name="nickname" value="<%= nickname %>">
-        <input type="hidden" name="score" id="finalScore">
-    </form>
+    <section class="game-over-screen" id="gameOverScreen" hidden>
+        <div class="game-over-panel">
+            <p class="game-over-kicker">Game over</p>
+            <h2 id="finalScoreText">Level 0</h2>
+            <div class="game-over-actions">
+                <button type="button" id="restartBtn">Play again</button>
+                <a href="/leaderboard">Leaderboard</a>
+            </div>
+        </div>
+    </section>
 
     <script src="/simon.js"></script>
 

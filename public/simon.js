@@ -1,170 +1,68 @@
-// let gameSeq = [];
-// let userSeq = [];
-// let colors = ["yellow", "pink", "blue", "sky"];
-// let levelCount = 0;
-
-// let variables = {
-//     level: 0,
-//     start: "false"
-// };
-
-// let h2 = document.querySelector("h2");
-// let scoreDisplay = document.getElementById("score");
-
-// // Start game (keyboard + mobile click)
-// document.addEventListener("keydown", startGame);
-// document.addEventListener("click", startGame);
-
-// function startGame() {
-//     if (variables.start == "false") {
-//         variables.start = "true"
-//         levelUp();
-//     }
-// }
-
-// // Level up
-// function levelUp() {
-//     userSeq = [];
-//     variables.level++;
-
-//       if (variables.level > levelCount) { ///storing highest level
-//         levelCount = variables.level;
-
-//     }
-
-//     h2.innerText = `Level ${variables.level}`;
-//     // scoreDisplay.innerText = `Score: ${variables.level}`;
-
-//     let randomNumber = Math.floor(Math.random() * colors.length);
-//     let randomColor = colors[randomNumber];
-//     let tagSelection = document.querySelector(`#${randomColor}`);
-
-//     // let randomColor = colors[Math.floor(Math.random() * 4)];
-//     gameSeq.push(randomColor);
-//     console.log(gameSeq);
-
-//      flashColor(tagSelection);
-//      console.log(tagSelection);
-// }
-
-// function flashColor(tagSelection) {
-//     tagSelection.classList.add("flash");
-//     setTimeout(function () {
-//         tagSelection.classList.remove("flash");
-//     }, 500);
-// }
-
-
-
-
-
-// // Button click
-// let buttons = document.querySelectorAll(".btn");
-
-// buttons.forEach(btn => {
-//     btn.addEventListener("click", function () {
-
-//         if (!variables.start) return;
-
-//         let color = this.id;
-
-//         flashColor(this);
-//         userSeq.push(color);
-
-//         check(userSeq.length - 1);
-//     });
-// });
-
-// // Check logic
-// function check(index) {
-//     if (userSeq[index] === gameSeq[index]) {
-
-//         if (userSeq.length === gameSeq.length) {
-//             setTimeout(levelUp, 600);
-//         }
-
-//     } else {
-//         gameOver();
-//     }
-// }
-
-// // Game over
-// function gameOver() {
-
-//     h2.innerHTML = `❌ Game Over at Level <b>${variables.level}</b><br>Press any key to restart`;
-
-//     // red flash background
-//     document.body.style.backgroundColor = "red";
-//     setTimeout(() => {
-//         document.body.style.backgroundColor = "";
-//     }, 300);
-
-//     // send score to backend
-//     document.getElementById("finalScore").value = variables.level;
-//     document.getElementById("scoreForm").submit();
-
-//     reset();
-// }
-
-// // Reset game
-// function reset() {
-//      variables.level = 0;
-//     variables.start = "false";
-//     gameSeq = [];
-//     userSeq = [];
-// }
-
-
-
-
 // ================= STATE ================= //
 
 let gameSeq = [];
 let userSeq = [];
-const colors = ["yellow", "pink", "blue", "sky"];
 
 let level = 0;
 let started = false;
+let acceptingInput = false;
 
 // ================= DOM ================= //
 
 const heading = document.querySelector("h2");
 const buttons = document.querySelectorAll(".btn");
-const scoreInput = document.getElementById("finalScore");
-const scoreForm = document.getElementById("scoreForm");
+const gameContainer = document.querySelector(".game-container");
+const gameOverScreen = document.getElementById("gameOverScreen");
+const finalScoreText = document.getElementById("finalScoreText");
+const restartButton = document.getElementById("restartBtn");
+
+let audioContext;
 
 // ================= START GAME ================= //
 
 document.addEventListener("keydown", startGame);
-document.addEventListener("click", startGame);
+gameContainer.addEventListener("click", startGame);
 
-function startGame() {
-    if (!started) {
+async function startGame() {
+    if (started) return;
+
+    try {
         started = true;
-        levelUp();
+        hideGameOverScreen();
+        playTone(440, 0.08);
+
+        const data = await sendGameRequest("/game/start", {});
+        level = data.level;
+        gameSeq = data.sequence;
+        userSeq = [];
+
+        updateHeading(`Level ${level}`);
+        playSequence();
+    } catch (err) {
+        resetGame();
+        updateHeading("Could not start the game. Please refresh and try again.");
     }
 }
 
-// ================= LEVEL ================= //
+// ================= SERVER ================= //
 
-function levelUp() {
-    userSeq = [];
-    level++;
+async function sendGameRequest(url, body) {
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+    });
 
-    updateHeading(`Level ${level}`);
+    if (!response.ok) {
+        throw new Error("Game request failed");
+    }
 
-    const randomColor = getRandomColor();
-    gameSeq.push(randomColor);
-
-    playSequence();
+    return response.json();
 }
 
 // ================= HELPERS ================= //
-
-function getRandomColor() {
-    const index = Math.floor(Math.random() * colors.length);
-    return colors[index];
-}
 
 function updateHeading(text) {
     heading.innerText = text;
@@ -174,6 +72,7 @@ function updateHeading(text) {
 
 function playSequence() {
     let i = 0;
+    acceptingInput = false;
 
     const interval = setInterval(() => {
         const color = gameSeq[i];
@@ -184,6 +83,7 @@ function playSequence() {
         i++;
         if (i >= gameSeq.length) {
             clearInterval(interval);
+            acceptingInput = true;
         }
     }, 600);
 }
@@ -192,70 +92,139 @@ function playSequence() {
 
 function flash(btn) {
     btn.classList.add("flash");
-    setTimeout(() => btn.classList.remove("flash"), 300);
+    btn.classList.add("pressed");
+    playButtonSound(btn.id);
+    setTimeout(() => {
+        btn.classList.remove("flash");
+        btn.classList.remove("pressed");
+    }, 300);
 }
 
 // ================= USER INPUT ================= //
 
 buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-        if (!started) return;
+    btn.addEventListener("click", async () => {
+        if (!started || !acceptingInput) return;
 
         const color = btn.id;
 
         flash(btn);
         userSeq.push(color);
+        acceptingInput = false;
 
-        checkAnswer(userSeq.length - 1);
+        try {
+            await checkAnswer(color);
+        } catch (err) {
+            resetGame();
+            updateHeading("Connection lost. Press any key to start again.");
+        }
     });
 });
 
 // ================= CHECK ================= //
 
-function checkAnswer(index) {
-    if (userSeq[index] === gameSeq[index]) {
+async function checkAnswer(color) {
+    const data = await sendGameRequest("/game/input", { color });
 
-        if (userSeq.length === gameSeq.length) {
-            setTimeout(levelUp, 600);
-        }
+    if (data.gameOver) {
+        gameOver(data.level, data.redirect);
+        return;
+    }
 
+    if (data.levelComplete) {
+        acceptingInput = false;
+        level = data.level;
+        gameSeq = data.sequence;
+        userSeq = [];
+
+        setTimeout(() => {
+            updateHeading(`Level ${level}`);
+            playSequence();
+        }, 600);
     } else {
-        gameOver();
+        acceptingInput = true;
     }
 }
 
 // ================= GAME OVER ================= //
 
-function gameOver() {
+function gameOver(finalLevel, redirectUrl) {
     updateHeading(
-        `❌ Game Over at Level ${level}. Press any key to restart`
+        `Game Over at Level ${finalLevel}`
     );
 
+    playGameOverSound();
     flashBackground();
-
-    submitScore(level);
     resetGame();
+    showGameOverScreen(finalLevel);
 }
 
 // ================= UTIL ================= //
 
 function flashBackground() {
-    document.body.style.backgroundColor = "red";
+    document.body.classList.add("danger-flash");
     setTimeout(() => {
-        document.body.style.backgroundColor = "";
+        document.body.classList.remove("danger-flash");
     }, 300);
 }
 
-function submitScore(score) {
-    scoreInput.value = score;
-    scoreForm.submit();
+function getAudioContext() {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    return audioContext;
 }
+
+function playTone(frequency, duration) {
+    const context = getAudioContext();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+    gain.gain.setValueAtTime(0.08, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start();
+    oscillator.stop(context.currentTime + duration);
+}
+
+function playButtonSound(color) {
+    const tones = {
+        yellow: 329,
+        pink: 392,
+        blue: 523,
+        sky: 659
+    };
+
+    playTone(tones[color] || 440, 0.12);
+}
+
+function playGameOverSound() {
+    playTone(180, 0.18);
+    setTimeout(() => playTone(120, 0.22), 120);
+}
+
+function showGameOverScreen(finalLevel) {
+    finalScoreText.innerText = `You reached Level ${finalLevel}`;
+    gameOverScreen.hidden = false;
+}
+
+function hideGameOverScreen() {
+    gameOverScreen.hidden = true;
+}
+
+restartButton.addEventListener("click", startGame);
 
 // ================= RESET ================= //
 
 function resetGame() {
     level = 0;
     started = false;
+    acceptingInput = false;
     gameSeq = [];
     userSeq = [];
 }

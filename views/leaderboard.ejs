@@ -10,25 +10,52 @@
 
 <body>
 
-<div class="leaderboard-card">
+<main class="leaderboard-shell">
+    <div hidden aria-hidden="true">
 
     <h2>🏆 Leaderboard</h2>
 
-    <ol>
+    </div>
+    <header class="leaderboard-header">
+        <p>Simon Says</p>
+        <h2>&#x1F3C6; Leaderboard</h2>
+    </header>
+
+    <ol class="leaderboard-list">
         <% users.forEach((user, index) => { %>
             <li class="<%= user.nickname === nickname ? 'current-user' : '' %>">
-                <span><%= index + 1 %>. <%= user.nickname %></span>
-                <span><%= user.highScore %></span>
+                <span class="rank">
+                    <% if (index === 0) { %>&#x1F3C6;<% } else if (index === 1) { %>&#x1F948;<% } else if (index === 2) { %>&#x1F949;<% } else { %>#<%= index + 1 %><% } %>
+                </span>
+                <span class="player-name"><%= user.nickname %></span>
+                <span class="player-meta">
+                    <strong><%= user.highscore %></strong>
+                    <small><%= user.games_played %> games</small>
+                </span>
             </li>
         <% }) %>
     </ol>
 
+    <% if (nickname && scoreHistory.length > 0) { %>
+        <section class="history-card">
+            <h3>Your recent games</h3>
+            <ol class="history-list">
+            <% scoreHistory.forEach((game, index) => { %>
+                <li>
+                    <span>Game <%= scoreHistory.length - index %></span>
+                    <span><%= game.score %></span>
+                </li>
+            <% }) %>
+            </ol>
+        </section>
+    <% } %>
+
     <div class="actions">
-        <a href="/game?nickname=<%= nickname %>">▶ Play Again</a>
-        <a href="/">⬅ Back</a>
+        <a href="/game">Play Again</a>
+        <a href="/logout">Logout</a>
     </div>
 
-</div>
+</main>
 
 </body>
 </html>

@@ -63,20 +63,26 @@ body {
     color: var(--text-light);
     margin-bottom: 20px;
 
-    font-size: clamp(1.3rem, 4vw, 1.8rem); /* 🔥 responsive text */
+    font-size: 1.6rem;
 }
 
 /* ================= INPUT ================= */
+.nickname-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 15px;
+}
+
 .login-card input {
     width: 100%;
     padding: 12px;
-    margin-bottom: 15px;
 
     border-radius: 8px;
     border: none;
     outline: none;
 
-    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-size: 1rem;
 }
 
 /* Focus */
@@ -95,10 +101,32 @@ body {
     background: linear-gradient(45deg, #ffcc00, #ff6600);
     font-weight: bold;
 
-    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    font-size: 1rem;
 
     cursor: pointer;
     transition: 0.3s;
+}
+
+#genBtn {
+    width: 52px;
+    flex: 0 0 52px;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+#suggestions {
+    list-style: none;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+#suggestions li {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    cursor: pointer;
 }
 
 /* Hover only for desktop */
