@@ -1,149 +1,462 @@
-/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ================= VARIABLES ================= */
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.1);
-    --text-light: #ffffff;
-    --accent: #ffcc00;
+    --ink: #f8fafc;
+    --muted: rgba(248,250,252,0.72);
+    --gold: #f6c65b;
+    --hot: #ef6f6c;
+    --glass: rgba(5,10,18,0.48);
 }
 
-/* ================= BODY ================= */
+html {
+    min-height: 100%;
+    background: #030712;
+}
+
 body {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    font-family: 'Poppins', sans-serif;
-
-    background: linear-gradient(135deg, #f99b45, #d95980, #819ff9, #63aac0);
-    background-size: 300% 300%;
-    animation: gradientMove 8s ease infinite;
-
-    padding: 20px; /* ✅ prevents overflow on small screens */
+    overflow: hidden;
+    background: #030712;
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
 }
 
-@keyframes gradientMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+.cinema-shell,
+.hero-shot,
+.trailer-stage,
+.trailer-shot {
+    position: fixed;
+    inset: 0;
 }
 
-/* ================= CARD ================= */
+.hero-shot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    align-items: end;
+    gap: clamp(18px, 4vw, 48px);
+    padding: clamp(18px, 4vw, 56px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-shot::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    z-index: -3;
+    background: url("/assets/simon-cinematic-trailer-sheet.png") center 0% / 100% 500% no-repeat;
+    animation: moonCamera 8s cubic-bezier(.16,.78,.26,1) both;
+}
+
+.hero-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, #050505 0 8%, transparent 8% 92%, #050505 92% 100%),
+        radial-gradient(circle at 50% 34%, transparent 0 38%, rgba(0,0,0,0.6) 78%),
+        linear-gradient(90deg, rgba(0,0,0,0.7), rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.78));
+}
+
+.moon-rush {
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    background:
+        repeating-linear-gradient(110deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 10px),
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.32), transparent 22%);
+    opacity: 0.25;
+    filter: blur(0.5px);
+    animation: rainFall 0.8s linear infinite;
+}
+
+.film-copy {
+    align-self: center;
+    max-width: min(58vw, 760px);
+    transform: translateY(4vh);
+    text-shadow: 0 16px 44px rgba(0,0,0,0.7);
+}
+
+.eyebrow,
+.tagline,
+.shot-title span {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+    font-size: clamp(0.78rem, 1.3vw, 1rem);
+}
+
+.film-copy h1 {
+    font-family: "Archivo Black", "Poppins", sans-serif;
+    font-size: clamp(4.2rem, 14vw, 12rem);
+    line-height: 0.78;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.tagline {
+    margin-top: 24px;
+    color: var(--muted);
+    text-transform: none;
+    font-size: clamp(1rem, 2vw, 1.28rem);
+}
+
 .login-card {
-    width: min(90vw, 340px);   /* 🔥 responsive width */
-    padding: clamp(25px, 5vw, 35px);
-
-    background: var(--glass-bg);
-    backdrop-filter: blur(15px);
-
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.2);
-
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-
-    text-align: center;
-    transition: 0.3s;
+    position: relative;
+    z-index: 3;
+    width: min(100%, 400px);
+    padding: clamp(20px, 4vw, 30px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 26px 80px rgba(0,0,0,0.48);
 }
 
-/* Hover only on desktop */
-@media (hover: hover) {
-    .login-card:hover {
-        transform: translateY(-5px) scale(1.02);
-    }
+body.trailer-playing .login-card,
+body.trailer-playing .film-copy {
+    animation: interfaceExit 0.7s ease both;
+    pointer-events: none;
 }
 
-/* ================= TITLE ================= */
 .login-card h2 {
-    color: var(--text-light);
-    margin-bottom: 20px;
-
-    font-size: 1.6rem;
+    margin-bottom: 16px;
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
 }
 
-/* ================= INPUT ================= */
 .nickname-row {
     display: flex;
     gap: 10px;
-    align-items: stretch;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .login-card input {
     width: 100%;
-    padding: 12px;
-
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,0.16);
     border-radius: 8px;
-    border: none;
     outline: none;
-
-    font-size: 1rem;
+    background: rgba(255,255,255,0.94);
+    color: #111827;
+    font: inherit;
 }
 
-/* Focus */
 .login-card input:focus {
-    box-shadow: 0 0 8px var(--accent);
+    box-shadow: 0 0 0 3px rgba(246,198,91,0.34);
 }
 
-/* ================= BUTTON ================= */
 .login-card button {
-    width: 100%;
-    padding: 12px;
-
+    border: 0;
     border-radius: 8px;
-    border: none;
-
-    background: linear-gradient(45deg, #ffcc00, #ff6600);
-    font-weight: bold;
-
-    font-size: 1rem;
-
+    font: inherit;
+    font-weight: 800;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 #genBtn {
-    width: 52px;
     flex: 0 0 52px;
-    font-size: 1.1rem;
-    line-height: 1;
+    background: rgba(255,255,255,0.88);
+}
+
+.start-btn {
+    width: 100%;
+    padding: 14px;
+    color: #080b10;
+    background: linear-gradient(135deg, #f6c65b, #ef6f6c);
+    box-shadow: 0 14px 34px rgba(239,111,108,0.22);
+    text-transform: uppercase;
 }
 
 #suggestions {
+    position: relative;
+    z-index: 10;
     list-style: none;
-    margin-bottom: 15px;
-    text-align: left;
+    margin-bottom: 12px;
 }
 
 #suggestions li {
-    padding: 8px 10px;
+    padding: 9px 10px;
     margin-bottom: 6px;
     border-radius: 8px;
-    background: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.18);
     color: white;
     cursor: pointer;
 }
 
-/* Hover only for desktop */
+.error {
+    margin-top: 10px;
+    color: #fecdd3;
+    font-size: 0.9rem;
+}
+
+.trailer-stage {
+    display: none;
+    z-index: 12;
+    overflow: hidden;
+    background: #030712;
+}
+
+body.trailer-playing .trailer-stage {
+    display: block;
+}
+
+.trailer-shot {
+    opacity: 0;
+    overflow: hidden;
+    background-image: url("/assets/simon-cinematic-trailer-sheet.png");
+    background-size: 100% 500%;
+    background-repeat: no-repeat;
+    filter: saturate(1.05) contrast(1.1);
+}
+
+.trailer-shot::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    background: inherit;
+    background-size: inherit;
+    background-position: inherit;
+    animation: shotDrift 3.2s ease both;
+}
+
+.trailer-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 46%, transparent 0 38%, rgba(0,0,0,0.62) 92%),
+        linear-gradient(90deg, rgba(0,0,0,0.72), transparent 34%, transparent 66%, rgba(0,0,0,0.68));
+}
+
+.shot-sky,
+.shot-sky::before {
+    background-position: center 0%;
+}
+
+.shot-delivery,
+.shot-delivery::before {
+    background-position: center 25%;
+}
+
+.shot-door,
+.shot-door::before {
+    background-position: center 50%;
+}
+
+.shot-letter,
+.shot-letter::before {
+    background-position: center 75%;
+}
+
+.shot-flash,
+.shot-flash::before {
+    background-position: center 100%;
+}
+
+body.trailer-playing .shot-sky {
+    animation: shotVisible 2.4s ease 0s both;
+}
+
+body.trailer-playing .shot-delivery {
+    animation: shotVisible 3s ease 2.05s both;
+}
+
+body.trailer-playing .shot-door {
+    animation: shotVisible 2.8s ease 4.8s both;
+}
+
+body.trailer-playing .shot-letter {
+    animation: shotVisible 3.2s ease 7.25s both;
+}
+
+body.trailer-playing .shot-flash {
+    animation: shotVisible 3.2s ease 10.1s both;
+}
+
+.shot-title {
+    position: absolute;
+    z-index: 5;
+    left: clamp(18px, 6vw, 90px);
+    bottom: clamp(74px, 13vh, 150px);
+    max-width: min(86vw, 760px);
+    text-shadow: 0 12px 34px rgba(0,0,0,0.72);
+}
+
+.shot-title span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: clamp(0.78rem, 1.6vw, 1rem);
+}
+
+.shot-title strong {
+    display: block;
+    font-family: "Archivo Black", "Poppins", sans-serif;
+    font-size: clamp(2.4rem, 8vw, 6.8rem);
+    line-height: 0.9;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.final-title {
+    left: 50%;
+    bottom: 50%;
+    text-align: center;
+    transform: translate(-50%, 50%);
+}
+
+.nickname-badge {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 34%;
+    max-width: min(80vw, 360px);
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    background: rgba(3,7,18,0.64);
+    backdrop-filter: blur(14px);
+    color: white;
+    font-weight: 800;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.42);
+}
+
+.letterbox,
+.rain,
+.film-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.letterbox {
+    z-index: 20;
+    background: linear-gradient(180deg, #050505 0 8%, transparent 8% 92%, #050505 92% 100%);
+}
+
+.rain {
+    z-index: 18;
+    inset: -20%;
+    opacity: 0.28;
+    background:
+        repeating-linear-gradient(110deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 12px);
+    animation: rainFall 0.7s linear infinite;
+}
+
+.film-grain {
+    z-index: 19;
+    opacity: 0.22;
+    background:
+        repeating-radial-gradient(circle at 12% 18%, rgba(255,255,255,0.18) 0 1px, transparent 1px 4px),
+        repeating-radial-gradient(circle at 70% 72%, rgba(0,0,0,0.16) 0 1px, transparent 1px 5px);
+    mix-blend-mode: overlay;
+    animation: grainShift 0.28s steps(2) infinite;
+}
+
 @media (hover: hover) {
-    .login-card button:hover {
-        transform: scale(1.05);
-        box-shadow: 0 0 10px #ffcc00;
+    .start-btn:hover,
+    #genBtn:hover {
+        transform: translateY(-2px);
     }
 }
 
-.login-card button:active {
-    transform: scale(0.96);
+@keyframes moonCamera {
+    from { transform: scale(1.18) translateY(6vh); filter: blur(2px) brightness(0.82); }
+    55% { transform: scale(1.04) translateY(0); filter: blur(0) brightness(1); }
+    to { transform: scale(1.08) translateY(-1vh); filter: blur(0) brightness(0.95); }
 }
 
-/* ================= ERROR ================= */
-.error {
-    margin-top: 10px;
-    color: #ff4d4d;
-    font-size: 0.9rem;
+@keyframes interfaceExit {
+    to { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(8px); }
+}
+
+@keyframes shotVisible {
+    0% { opacity: 0; filter: blur(8px) brightness(0.25); }
+    12% { opacity: 1; filter: blur(0) brightness(1); }
+    82% { opacity: 1; filter: blur(0) brightness(1); }
+    100% { opacity: 0; filter: blur(10px) brightness(1.4); }
+}
+
+@keyframes shotDrift {
+    from { transform: scale(1.08) translate3d(-1vw, 1vh, 0); }
+    to { transform: scale(1.18) translate3d(1vw, -1vh, 0); }
+}
+
+@keyframes rainFall {
+    from { transform: translate3d(0, -8%, 0); }
+    to { transform: translate3d(-7%, 8%, 0); }
+}
+
+@keyframes grainShift {
+    from { transform: translate(0,0); }
+    to { transform: translate(-1%,1%); }
+}
+
+@media (max-width: 760px) {
+    .hero-shot {
+        grid-template-columns: 1fr;
+        align-content: end;
+        align-items: end;
+        padding: 18px;
+    }
+
+    .film-copy {
+        max-width: 100%;
+        transform: translateY(0);
+    }
+
+    .film-copy h1 {
+        font-size: clamp(4rem, 22vw, 7rem);
+    }
+
+    .login-card {
+        width: 100%;
+    }
+
+    .trailer-shot {
+        background-size: auto 500%;
+    }
+
+    .shot-title {
+        left: 18px;
+        right: 18px;
+        bottom: 76px;
+    }
+
+    .shot-title strong {
+        font-size: clamp(2.2rem, 15vw, 4.8rem);
+    }
+
+    .nickname-badge {
+        top: 36%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    body {
+        overflow: auto;
+    }
 }

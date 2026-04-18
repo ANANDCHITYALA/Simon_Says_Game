@@ -15,6 +15,7 @@ const gameContainer = document.querySelector(".game-container");
 const gameOverScreen = document.getElementById("gameOverScreen");
 const finalScoreText = document.getElementById("finalScoreText");
 const restartButton = document.getElementById("restartBtn");
+const routeTransition = document.getElementById("routeTransition");
 
 let audioContext;
 
@@ -218,6 +219,23 @@ function hideGameOverScreen() {
 }
 
 restartButton.addEventListener("click", startGame);
+
+document.querySelectorAll("[data-route-transition='leaderboard']").forEach(link => {
+    link.addEventListener("click", (event) => {
+        event.preventDefault();
+        playRouteTransition(link.href);
+    });
+});
+
+function playRouteTransition(targetUrl) {
+    routeTransition.hidden = false;
+    document.body.classList.add("to-leaderboard");
+    playTone(392, 0.08);
+    setTimeout(() => playTone(523, 0.08), 160);
+    setTimeout(() => {
+        window.location.href = targetUrl;
+    }, 980);
+}
 
 // ================= RESET ================= //
 

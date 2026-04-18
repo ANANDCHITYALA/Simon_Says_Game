@@ -1,46 +1,91 @@
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Simon Game Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simon Says | Night Delivery</title>
 
     <link rel="stylesheet" href="/login.css">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-
-    <div class="login-card">
-        <h2>🎮 Enter Nickname</h2>
-
-        <form action="/login" method="POST">
-            <div class="nickname-row">
-                <input type="text" id="nickname" name="nickname" placeholder="Enter nickname" autocomplete="nickname">
-                <button type="button" id="genBtn" aria-label="Generate nickname" title="Generate nickname">&#x1F3B2;</button>
+    <main class="cinema-shell">
+        <section class="hero-shot" aria-label="Simon Says login">
+            <div class="moon-rush" aria-hidden="true"></div>
+            <div class="film-copy">
+                <p class="eyebrow">Tonight's delivery</p>
+                <h1>Simon<br>Says</h1>
+                <p class="tagline">One name starts the whole story.</p>
             </div>
 
-            <ul id="suggestions"></ul>
+            <div class="login-card">
+                <h2>Enter Nickname</h2>
 
-            <button type="submit">Start Game 🚀</button>
-        </form>
+                <form id="loginForm" action="/login" method="POST">
+                    <div class="nickname-row">
+                        <input type="text" id="nickname" name="nickname" placeholder="Enter nickname" autocomplete="nickname">
+                        <button type="button" id="genBtn" aria-label="Generate nickname" title="Generate nickname">&#x1F3B2;</button>
+                    </div>
 
-        <% if (typeof error !=="undefined" && error) { %>
-            <p class="error">
-                <%= error %>
-            </p>
-            <% } %>
-    </div>
+                    <ul id="suggestions"></ul>
+
+                    <button type="submit" class="start-btn">Start Game</button>
+                </form>
+
+                <% if (typeof error !== "undefined" && error) { %>
+                    <p class="error">
+                        <%= error %>
+                    </p>
+                <% } %>
+            </div>
+        </section>
+
+        <section class="trailer-stage" id="trailerStage" aria-hidden="true">
+            <article class="trailer-shot shot-sky">
+                <div class="shot-title">
+                    <span>Above the clouds</span>
+                    <strong>the message begins</strong>
+                </div>
+            </article>
+
+            <article class="trailer-shot shot-delivery">
+                <div class="shot-title">
+                    <span>Across the city</span>
+                    <strong>one rider carries it</strong>
+                </div>
+            </article>
+
+            <article class="trailer-shot shot-door">
+                <div class="nickname-badge" id="storyNameLabel">Player</div>
+                <div class="shot-title">
+                    <span>At the destination</span>
+                    <strong>someone is waiting</strong>
+                </div>
+            </article>
+
+            <article class="trailer-shot shot-letter">
+                <div class="shot-title">
+                    <span>Inside the envelope</span>
+                    <strong>the game wakes up</strong>
+                </div>
+            </article>
+
+            <article class="trailer-shot shot-flash">
+                <div class="shot-title final-title">
+                    <span>Remember the pattern</span>
+                    <strong>Simon Says</strong>
+                </div>
+            </article>
+
+            <div class="letterbox" aria-hidden="true"></div>
+            <div class="rain" aria-hidden="true"></div>
+            <div class="film-grain" aria-hidden="true"></div>
+        </section>
+    </main>
 
     <script src="/login.js"></script>
-
 </body>
 
 </html>

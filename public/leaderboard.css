@@ -1,217 +1,188 @@
-/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ================= VARIABLES ================= */
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.15);
-    --text-light: #fff;
+    --ink: #f8fafc;
+    --muted: rgba(248,250,252,0.68);
+    --gold: #f6c65b;
+    --hot: #ef6f6c;
+    --panel: rgba(5,10,18,0.62);
+    --line: rgba(255,255,255,0.16);
 }
 
-/* ================= BODY ================= */
+html {
+    min-height: 100%;
+    background: #030712;
+}
+
 body {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    font-family: 'Poppins', sans-serif;
-
-    background: linear-gradient(135deg, #819ff9, #63aac0);
-
-    padding: 20px; /* 🔥 prevents overflow on small screens */
+    overflow-x: hidden;
+    padding: clamp(14px, 4vw, 48px);
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    background: #030712;
 }
 
-/* ================= CARD ================= */
-.leaderboard-card {
-    width: min(90vw, 380px);  /* 🔥 responsive width */
-    padding: clamp(20px, 5vw, 30px);
-
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-
-    text-align: center;
+.score-bg,
+.rain-layer,
+.grain-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
 }
 
-/* ================= TITLE ================= */
-.leaderboard-card h2 {
-    margin-bottom: 20px;
-    color: var(--text-light);
-
-    font-size: 1.6rem;
-}
-
-.leaderboard-card h3 {
-    margin: 20px 0 10px;
-    color: var(--text-light);
-    font-size: 1rem;
-}
-
-/* ================= LIST ================= */
-.leaderboard-card ol {
-    list-style: none;
-}
-
-.history-list li {
-    background: rgba(255,255,255,0.16);
-}
-
-/* ================= ITEM ================= */
-.leaderboard-card li {
-    padding: clamp(8px, 2vw, 12px);
-    margin: 8px 0;
-
-    border-radius: 10px;
-    background: rgba(255,255,255,0.2);
-    color: white;
-
-    display: flex;
-    justify-content: space-between;
-
-    font-size: 0.95rem;
-
-    transition: 0.3s;
-}
-
-/* Hover only on desktop */
-@media (hover: hover) {
-    .leaderboard-card li:hover {
-        transform: scale(1.03);
-    }
-}
-
-/* ================= TOP 3 ================= */
-.leaderboard-card li:nth-child(1) {
-    background: gold;
-    color: black;
-    font-weight: bold;
-}
-
-.leaderboard-card li:nth-child(2) {
-    background: silver;
-    color: black;
-}
-
-.leaderboard-card li:nth-child(3) {
-    background: #cd7f32;
-    color: black;
-}
-
-/* ================= CURRENT USER ================= */
-.current-user {
-    border: 2px solid #ffd700;
-}
-
-/* ================= ACTION LINKS ================= */
-.actions {
-    margin-top: 20px;
-}
-
-.actions a {
-    text-decoration: none;
-    margin: 0 10px;
-
-    color: white;
-    font-weight: bold;
-
-    font-size: 0.95rem;
-
-    transition: 0.3s;
-}
-
-/* Hover only desktop */
-@media (hover: hover) {
-    .actions a:hover {
-        color: #ffd700;
-    }
-}
-
-/* ================= ELEGANT LEADERBOARD ================= */
-body {
+.score-bg {
+    z-index: -4;
     background:
-        radial-gradient(circle at 10% 20%, rgba(242,183,5,0.24), transparent 30%),
-        radial-gradient(circle at 88% 18%, rgba(42,157,143,0.24), transparent 32%),
-        linear-gradient(145deg, #f8fafc, #eef2f7 48%, #fff7ed);
-    padding: clamp(16px, 4vw, 40px);
+        linear-gradient(180deg, rgba(3,7,18,0.18), rgba(3,7,18,0.88)),
+        url("/assets/simon-cinematic-trailer-sheet.png") center 100% / 100% 500% no-repeat;
+    filter: saturate(1.02) contrast(1.08);
+}
+
+.score-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, #050505 0 7%, transparent 7% 93%, #050505 93% 100%),
+        radial-gradient(circle at 50% 44%, transparent 0 40%, rgba(0,0,0,0.74) 100%),
+        radial-gradient(circle at 72% 22%, rgba(246,198,91,0.18), transparent 26%);
+}
+
+.rain-layer {
+    z-index: -2;
+    inset: -20%;
+    opacity: 0.18;
+    background: repeating-linear-gradient(110deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 13px);
+    animation: rainFall 0.74s linear infinite;
+}
+
+.grain-layer {
+    z-index: -1;
+    opacity: 0.2;
+    mix-blend-mode: overlay;
+    background:
+        repeating-radial-gradient(circle at 14% 18%, rgba(255,255,255,0.16) 0 1px, transparent 1px 4px),
+        repeating-radial-gradient(circle at 72% 68%, rgba(0,0,0,0.2) 0 1px, transparent 1px 5px);
+    animation: grainShift 0.3s steps(2) infinite;
 }
 
 .leaderboard-shell {
-    width: min(94vw, 760px);
-    padding: clamp(20px, 5vw, 36px);
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(31, 41, 55, 0.1);
-    border-radius: 8px;
-    box-shadow: 0 28px 80px rgba(31, 41, 55, 0.18);
-    text-align: center;
-    animation: boardIn 0.35s ease both;
+    position: relative;
+    z-index: 2;
+    width: min(1120px, 100%);
+    min-height: calc(100vh - clamp(28px, 8vw, 96px));
+    margin: 0 auto;
+    display: grid;
+    align-content: center;
+    gap: clamp(18px, 3vw, 30px);
 }
 
 .leaderboard-header {
-    margin-bottom: 22px;
+    display: grid;
+    gap: 8px;
+    text-shadow: 0 16px 44px rgba(0,0,0,0.7);
 }
 
 .leaderboard-header p {
-    color: #2a9d8f;
+    color: var(--gold);
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0;
 }
 
-.leaderboard-header h2 {
-    color: #1f2937;
-    font-size: 2.4rem;
+.leaderboard-header h1 {
+    font-family: "Archivo Black", "Poppins", sans-serif;
+    font-size: clamp(3.2rem, 11vw, 9rem);
+    line-height: 0.82;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.current-player {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(246,198,91,0.3);
+    border-radius: 8px;
+    color: var(--muted);
+    background: rgba(246,198,91,0.08);
+    backdrop-filter: blur(12px);
+}
+
+.current-player strong {
+    color: white;
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: clamp(16px, 3vw, 28px);
+    align-items: start;
 }
 
 .leaderboard-list,
 .history-list {
     display: grid;
-    gap: 12px;
+    gap: 10px;
     list-style: none;
 }
 
-.leaderboard-shell li {
-    padding: clamp(12px, 2vw, 16px);
-    border: 1px solid rgba(31, 41, 55, 0.08);
+.leaderboard-list li,
+.history-card,
+.actions a {
+    border: 1px solid var(--line);
     border-radius: 8px;
-    background: rgba(255,255,255,0.7);
-    color: #1f2937;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035)),
+        var(--panel);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+}
+
+.leaderboard-list li {
     display: grid;
-    grid-template-columns: 58px 1fr auto;
-    gap: 14px;
+    grid-template-columns: 74px 1fr auto;
+    gap: 16px;
     align-items: center;
-    font-size: 1rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    animation: rowIn 0.35s ease both;
+    min-height: 72px;
+    padding: 14px 16px;
+    color: white;
+    animation: rowIn 0.38s ease both;
 }
 
 .leaderboard-list li:nth-child(1) {
-    background: linear-gradient(90deg, rgba(242,183,5,0.32), rgba(255,255,255,0.86));
-    font-weight: bold;
+    border-color: rgba(246,198,91,0.45);
+    background:
+        linear-gradient(90deg, rgba(246,198,91,0.22), rgba(255,255,255,0.06)),
+        var(--panel);
 }
 
 .leaderboard-list li:nth-child(2) {
-    background: linear-gradient(90deg, rgba(148,163,184,0.28), rgba(255,255,255,0.86));
+    border-color: rgba(122,162,255,0.35);
 }
 
 .leaderboard-list li:nth-child(3) {
-    background: linear-gradient(90deg, rgba(239,111,108,0.22), rgba(255,255,255,0.86));
+    border-color: rgba(239,111,108,0.35);
 }
 
 .rank {
-    font-size: 1.5rem;
-    font-weight: 800;
+    font-family: "Archivo Black", "Poppins", sans-serif;
+    color: var(--gold);
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
 }
 
 .player-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: left;
+    white-space: nowrap;
     font-weight: 800;
+    font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
 .player-meta {
@@ -221,86 +192,201 @@ body {
 }
 
 .player-meta strong {
-    font-size: 1.3rem;
+    font-family: "Archivo Black", "Poppins", sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
 }
 
 .player-meta small {
-    color: #64748b;
+    color: var(--muted);
+}
+
+.current-user {
+    box-shadow: 0 0 0 2px rgba(246,198,91,0.32), 0 20px 60px rgba(0,0,0,0.28) !important;
 }
 
 .history-card {
-    margin-top: 22px;
-    padding: 16px;
-    background: rgba(255,255,255,0.54);
-    border: 1px solid rgba(31, 41, 55, 0.08);
-    border-radius: 8px;
+    padding: clamp(16px, 3vw, 22px);
 }
 
-.leaderboard-shell h3 {
-    margin: 0 0 12px;
-    color: #1f2937;
+.history-card h2 {
+    margin-bottom: 14px;
+    color: var(--gold);
+    font-size: 0.95rem;
+    text-transform: uppercase;
 }
 
 .history-list li {
-    grid-template-columns: 1fr auto;
-    background: rgba(248,250,252,0.78);
-}
-
-.leaderboard-shell .current-user {
-    border: 2px solid #2a9d8f;
-}
-
-.leaderboard-shell .actions {
-    margin-top: 24px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+}
+
+.history-list li:last-child {
+    border-bottom: 0;
+}
+
+.history-list strong {
+    color: white;
+}
+
+.actions {
+    display: flex;
     gap: 12px;
     flex-wrap: wrap;
 }
 
-.leaderboard-shell .actions a {
-    min-width: 130px;
-    padding: 12px 16px;
-    margin: 0;
+.actions a {
+    min-width: 150px;
+    padding: 13px 18px;
     color: white;
-    background: #1f2937;
-    border-radius: 8px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+
+.actions a:first-child {
+    color: #080b10;
+    background: linear-gradient(135deg, #f6c65b, #ef6f6c);
 }
 
 @media (hover: hover) {
-    .leaderboard-shell li:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 30px rgba(31, 41, 55, 0.12);
-    }
-
-    .leaderboard-shell .actions a:hover {
-        color: white;
-        background: #2a9d8f;
-        transform: translateY(-2px);
+    .leaderboard-list li:hover,
+    .actions a:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.08);
     }
 }
 
-@keyframes boardIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+.play-route {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    place-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(3,7,18,0.2), rgba(3,7,18,0.64)),
+        url("/assets/simon-cinematic-trailer-sheet.png") center 100% / 100% 500% no-repeat;
+}
+
+.play-route::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, #050505 0 8%, transparent 8% 92%, #050505 92% 100%),
+        radial-gradient(circle at center, transparent 0 48%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+}
+
+body.returning-to-game .play-route {
+    display: grid;
+    animation: playRouteFade 0.82s ease both;
+}
+
+.play-board {
+    width: min(64vw, 340px);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(12px, 3vw, 24px);
+    padding: clamp(12px, 3vw, 22px);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    background: rgba(12,18,28,0.82);
+    box-shadow: 0 26px 70px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(255,255,255,0.14);
+    backdrop-filter: blur(16px);
+    transform: rotateX(60deg) rotateZ(-16deg) translateY(70px) scale(0.58);
+    animation: playBoardArrive 0.72s cubic-bezier(.17,.78,.24,1) both;
+}
+
+.tile {
+    border-radius: 8px;
+    box-shadow: inset 0 -14px 0 rgba(15,23,42,0.18);
+}
+
+.tile-one { background: #f6c65b; animation: tilePulse 0.18s ease 0.24s both; }
+.tile-two { background: #ef6f6c; animation: tilePulse 0.18s ease 0.34s both; }
+.tile-three { background: #7aa2ff; animation: tilePulse 0.18s ease 0.44s both; }
+.tile-four { background: #49c6d8; animation: tilePulse 0.18s ease 0.54s both; }
+
+.play-spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 34px 22px rgba(255,255,255,0.72), 0 0 70px 46px rgba(246,198,91,0.34);
+    transform: translate(-50%, -50%) scale(0);
+    animation: playSpark 0.42s ease 0.42s both;
 }
 
 @keyframes rowIn {
-    from { opacity: 0; transform: translateY(12px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 560px) {
-    .leaderboard-header h2 {
-        font-size: 1.75rem;
+@keyframes playRouteFade {
+    from { opacity: 0; }
+    20%, 86% { opacity: 1; }
+    to { opacity: 1; filter: blur(5px); }
+}
+
+@keyframes playBoardArrive {
+    to { transform: rotateX(0) rotateZ(0) translateY(0) scale(1); }
+}
+
+@keyframes tilePulse {
+    from { filter: brightness(1); transform: translateY(0); }
+    50% { filter: brightness(1.7); transform: translateY(-8px); }
+    to { filter: brightness(1); transform: translateY(0); }
+}
+
+@keyframes playSpark {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    55% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.7); }
+}
+
+@keyframes rainFall {
+    from { transform: translate3d(0, -8%, 0); }
+    to { transform: translate3d(-7%, 8%, 0); }
+}
+
+@keyframes grainShift {
+    from { transform: translate(0,0); }
+    to { transform: translate(-1%,1%); }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 14px;
     }
 
-    .leaderboard-shell li {
-        grid-template-columns: 44px 1fr;
+    .score-bg,
+    .play-route {
+        background-size: auto 500%;
+    }
+
+    .score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .leaderboard-list li {
+        grid-template-columns: 54px 1fr;
     }
 
     .player-meta {
         grid-column: 2;
         justify-items: start;
+    }
+
+    .actions a {
+        flex: 1;
     }
 }

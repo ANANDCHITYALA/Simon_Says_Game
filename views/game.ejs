@@ -2,52 +2,73 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simon Says Game</title>
     <link rel="stylesheet" href="/simon.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <div class="cinema-bg" aria-hidden="true"></div>
+    <div class="rain-layer" aria-hidden="true"></div>
+    <div class="grain-layer" aria-hidden="true"></div>
 
-    <!-- 🔷 NAVBAR -->
     <nav class="nav">
-
         <div class="nav-left">
-            <h1 class="logo">🎮 Simon Says</h1>
+            <h1 class="logo">Simon Says</h1>
+            <span class="player-chip"><%= nickname %></span>
         </div>
 
         <div class="nav-right">
-            <a href="/leaderboard">Leaderboard</a>
+            <a href="/leaderboard" data-route-transition="leaderboard">Leaderboard</a>
             <a href="/logout">Logout</a>
         </div>
-
     </nav>
 
-    <!-- 🔷 MAIN GAME -->
     <main class="game-container">
+        <div class="game-kicker">Memory sequence online</div>
 
         <h2 id="heading">Press any key to start</h2>
 
-        <div class="outerContainer">
-            <button class="btn yellow" id="yellow"></button>
-            <button class="btn pink" id="pink"></button>
-            <button class="btn blue" id="blue"></button>
-            <button class="btn sky" id="sky"></button>
+        <div class="board-shell">
+            <div class="board-core" aria-hidden="true"></div>
+            <div class="outerContainer">
+                <button class="btn yellow" id="yellow" aria-label="Yellow panel"><span>Yellow</span></button>
+                <button class="btn pink" id="pink" aria-label="Pink panel"><span>Pink</span></button>
+                <button class="btn blue" id="blue" aria-label="Blue panel"><span>Blue</span></button>
+                <button class="btn sky" id="sky" aria-label="Sky panel"><span>Sky</span></button>
+            </div>
         </div>
 
+        <p class="game-hint">Watch the light. Repeat the pattern. Survive the cut.</p>
     </main>
 
     <section class="game-over-screen" id="gameOverScreen" hidden>
         <div class="game-over-panel">
-            <p class="game-over-kicker">Game over</p>
+            <p class="game-over-kicker">Signal lost</p>
             <h2 id="finalScoreText">Level 0</h2>
             <div class="game-over-actions">
                 <button type="button" id="restartBtn">Play again</button>
-                <a href="/leaderboard">Leaderboard</a>
+                <a href="/leaderboard" data-route-transition="leaderboard">Leaderboard</a>
             </div>
         </div>
     </section>
 
-    <script src="/simon.js"></script>
+    <section class="route-transition" id="routeTransition" aria-hidden="true">
+        <div class="route-city"></div>
+        <div class="route-road"></div>
+        <div class="route-bike">
+            <span class="wheel front"></span>
+            <span class="wheel rear"></span>
+            <span class="box"></span>
+            <span class="rider"></span>
+        </div>
+        <div class="route-board">
+            <span></span>
+            <strong>Leaderboard</strong>
+        </div>
+    </section>
 
+    <script src="/simon.js"></script>
 </body>
 </html>
