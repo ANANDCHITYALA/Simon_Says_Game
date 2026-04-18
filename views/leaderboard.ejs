@@ -45,8 +45,8 @@
                     <ol class="history-list">
                     <% scoreHistory.forEach((game, index) => { %>
                         <li>
-                            <span>Run <%= String(scoreHistory.length - index).padStart(2, "0") %></span>
-                            <strong><%= game.score %></strong>
+                            <span>Game <%= String(scoreHistory.length - index).padStart(2, "0") %></span>
+                            <strong>Score: <%= game.score %></strong>
                         </li>
                     <% }) %>
                     </ol>
@@ -56,7 +56,7 @@
 
         <div class="actions">
             <a href="/game" data-play-route>Play Again</a>
-            <a href="/logout">New Player</a>
+            <a href="/logout">Logout</a>
         </div>
 
         <section class="play-route" id="playRoute" aria-hidden="true">
